@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-go@v6
         with:
           go-version: "stable"
@@ -33,6 +35,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-go@v6
         with:
           go-version: "stable"
@@ -48,6 +52,8 @@ jobs:
       CGO_ENABLED: 1
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-go@v6
         with:
           go-version: "stable"
@@ -62,6 +68,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-go@v6
         with:
           go-version: "stable"
@@ -89,6 +97,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-go@v6
         with:
           go-version: "stable"
@@ -106,16 +116,19 @@ jobs:
           repository: osrg/public
           ref: 0d3376ef325b982124de8360e00eb36fc6367de5
           path: .yang-models/public
+          persist-credentials: false
       - uses: actions/checkout@v6
         with:
           repository: osrg/yang
           ref: 63f9a3563c2b31832e9e2046529fa61f3d31f6dd
           path: .yang-models/yang
+          persist-credentials: false
       - uses: actions/checkout@v6
         with:
           repository: osrg/pyang
           ref: fc9a965c3ae80688cc2889aefa183cf1aa6d55c2
           path: .yang-models/pyang
+          persist-credentials: false
 
       # pyang imports pkg_resources, which setuptools 82 removes.
       - name: install pyang dependencies
@@ -150,6 +163,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-go@v6
         with:
           go-version: "stable"
@@ -163,6 +178,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-go@v6
         with:
           go-version: "stable"
@@ -175,6 +192,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - run: |
           npm install markdownlint-cli
           ./node_modules/.bin/markdownlint $(find . -type d -name 'node_modules' -prune -o -type f -name '*.md' -print)
@@ -193,6 +212,8 @@ jobs:
       checks: write
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-go@v6
         with:
           go-version: "stable"
@@ -217,6 +238,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -233,6 +256,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -249,6 +274,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -265,6 +292,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -281,6 +310,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -297,6 +328,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -313,6 +346,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -329,6 +364,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -345,6 +382,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -364,6 +403,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -380,6 +421,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -396,6 +439,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -419,6 +464,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -435,6 +482,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -451,6 +500,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -467,6 +518,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -483,6 +536,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -499,6 +554,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -515,6 +572,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -531,6 +590,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -554,6 +615,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -570,6 +633,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -586,6 +651,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -602,6 +669,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -618,6 +687,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -634,6 +705,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -650,6 +723,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -666,6 +741,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -682,6 +759,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -698,6 +777,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -714,6 +795,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
@@ -736,6 +819,8 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           path: artifact
